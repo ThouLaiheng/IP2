@@ -1,39 +1,30 @@
-import { Injectable } from '@nestjs/common';
+import { Controller, Get, Post, Put, Delete, Param, Body } from '@nestjs/common';
+import { TaskService } from './task.service';
+import { Task } from './task.entity';
 
-@Injectable()
-export class TaskService {
-  getTask(id: string) {
-    console.log(id);
-    return {
-      name: 'Task 1',
-      description: 'Description of Task 1',
-      createdAt: new Date().toISOString(),
-      completedAt: null,
-      userId: 1,
-    };
+@Controller('tasks')
+export class TaskController {
+  constructor(private readonly taskService: TaskService) {}
+
+  @Get(':id')
+  getTask(@Param('id') id: string) {
+    return this.taskService.getTask(Number(id)); // Convert id to number
   }
-  createTask(body: any) {
-    console.log(body);
-    return {
-      name: 'Task 1',
-      description: 'Description of Task 1',
-      createdAt: new Date().toISOString(),
-      completedAt: null,
-      userId: 1,
-    };
+
+  @Post()
+  createTask(@Body() body: Partial<Task>) {
+    return this.taskService.createTask(body);
   }
-  updateTask(id: string, body: any) {
-    console.log(body);
-    return {
-      name: 'Task 1',
-      description: 'Description of Task 1',
-      createdAt: new Date().toISOString(),
-      completedAt: null,
-      userId: 1,
-    };
+
+  @Put(':id')
+  updateTask(@Param('id') id: string, @Body() body: Partial<Task>) {
+    return this.taskService.updateTask(Number(id), body); // Convert id to number
   }
-  deleteTask(id: string) {
-    console.log(id);
-    return { message: 'success' };
+
+  @Delete(':id')
+  deleteTask(@Param('id') id: string) {
+    return this.taskService.deleteTask(Number(id)); // Convert id to number
   }
+
+  // Existing methods...
 }
