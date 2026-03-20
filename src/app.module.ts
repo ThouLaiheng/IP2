@@ -1,0 +1,26 @@
+import { Module } from '@nestjs/common';
+import { TypeOrmModule } from '@nestjs/typeorm';
+import { AppController } from './app.controller';
+import { AppService } from './app.service';
+import { ReceiptsController } from './receipts/dto/receipts.controller';
+import { ReceiptsService } from './receipts/receipts.service';
+import { Receipt } from './receipts/entities/receipt.entity';
+
+@Module({
+  imports: [
+    TypeOrmModule.forRoot({
+      type: 'postgres',
+      host: process.env.DB_HOST ?? '127.0.0.1',
+      port: Number(process.env.DB_PORT ?? 5433),
+      username: process.env.DB_USER ?? 'admin',
+      password: process.env.DB_PASSWORD ?? 'admin123',
+      database: process.env.DB_NAME ?? 'db_gic',
+      entities: [Receipt],
+      synchronize: true,
+    }),
+    TypeOrmModule.forFeature([Receipt]),
+  ],
+  controllers: [AppController, ReceiptsController],
+  providers: [AppService, ReceiptsService],
+})
+export class AppModule {}
