@@ -1,14 +1,14 @@
-import { Column, Entity, PrimaryColumn } from 'typeorm';
+import { Entity, PrimaryGeneratedColumn, Column } from 'typeorm';
 
-@Entity({ name: 'receipts' })
+@Entity('receipts')
 export class Receipt {
-  @PrimaryColumn({ type: 'varchar', length: 100 })
-  receiptId: string;
+  @PrimaryGeneratedColumn({ name: 'receiptId' })
+  receiptId: number;
 
   @Column({ type: 'timestamptz' })
   issuedAt: Date;
 
-  @Column({ type: 'varchar', length: 255 })
+  @Column()
   name: string;
 
   @Column({ type: 'numeric' })

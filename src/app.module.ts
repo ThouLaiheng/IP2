@@ -5,13 +5,17 @@ import { AppService } from './app.service';
 import { ReceiptsController } from './receipts/dto/receipts.controller';
 import { ReceiptsService } from './receipts/receipts.service';
 import { Receipt } from './receipts/entities/receipt.entity';
+import { NotificationsModule } from './notifications/notifications.module';
+import { OrdersModule } from './orders/orders.module';
 
 @Module({
   imports: [
+    NotificationsModule,
+    OrdersModule,
     TypeOrmModule.forRoot({
       type: 'postgres',
       host: process.env.DB_HOST ?? '127.0.0.1',
-      port: Number(process.env.DB_PORT ?? 5433),
+      port: Number(process.env.DB_PORT ?? 5432),
       username: process.env.DB_USER ?? 'admin',
       password: process.env.DB_PASSWORD ?? 'admin123',
       database: process.env.DB_NAME ?? 'db_gic',
