@@ -6,6 +6,8 @@ import {
   Param,
   Patch,
   Post,
+  UsePipes,
+  ValidationPipe,
   UseGuards,
 } from '@nestjs/common';
 import { ApiKeyGuard } from '../../common/guards/api-key.guard';
@@ -14,6 +16,13 @@ import { CreateReceiptDto } from './create-receipt.dto';
 import { UpdateReceiptDto } from './update-receipt.dto';
 
 @Controller('receipts')
+@UsePipes(
+  new ValidationPipe({
+    whitelist: true,
+    forbidNonWhitelisted: true,
+    transform: true,
+  }),
+)
 export class ReceiptsController {
   constructor(private readonly receiptsService: ReceiptsService) {}
 
